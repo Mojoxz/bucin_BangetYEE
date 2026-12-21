@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { MEMORIES } from '../data/memories';
 
 const WAYPOINTS = [
   { id: 'hero', label: 'Sun' },
   { id: 'universe', label: 'Orbit' },
-  { id: 'moments', label: '12 Moments' },
+  { id: 'moments', label: `${MEMORIES.length} Moments` },
   { id: 'memories', label: 'Memories' },
   { id: 'finale', label: 'Finale' },
 ];
@@ -43,14 +44,14 @@ export default function ScrollProgress({ motionPaused = false }) {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-[#111933]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-[#31142A]"
       >
         <motion.div
           style={{
             scaleX: motionPaused ? scrollYProgress : smoothScale,
             transformOrigin: '0% 50%',
           }}
-          className="h-full w-full bg-[#E8B4C4]"
+          className="h-full w-full bg-[#F9C6DA]"
         />
       </div>
 
@@ -66,15 +67,15 @@ export default function ScrollProgress({ motionPaused = false }) {
               href={`#${point.id}`}
               aria-current={isCurrent ? 'location' : undefined}
               className={`group flex min-h-[36px] items-center gap-2.5 text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                isCurrent ? 'font-semibold text-[#F4F2EE]' : 'text-[#B5B9CC] hover:text-[#F4F2EE]'
+                isCurrent ? 'font-semibold text-[#FDF5F8]' : 'text-[#E6C9D8] hover:text-[#FDF5F8]'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`block transition-all duration-300 ${
                   isCurrent
-                    ? 'h-[2px] w-6 bg-[#E8B4C4]'
-                    : 'h-px w-3 bg-[#6B7394] group-hover:w-5 group-hover:bg-[#C8C2E8]'
+                    ? 'h-[2px] w-6 bg-[#F9C6DA]'
+                    : 'h-px w-3 bg-[#A36B88] group-hover:w-5 group-hover:bg-[#F4A9C8]'
                 }`}
               />
               <span>{point.label}</span>

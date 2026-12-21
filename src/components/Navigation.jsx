@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { SITE_CONTENT } from '../data/memories';
+import { MEMORIES, SITE_CONTENT } from '../data/memories';
 
 const NAV_LINKS = [
   { href: '#universe', label: 'Orbit' },
-  { href: '#moments', label: '12 Moments' },
+  { href: '#moments', label: `${MEMORIES.length} Moments` },
   { href: '#memories', label: 'Memories' },
   { href: '#finale', label: 'Finale' },
 ];
@@ -34,11 +34,11 @@ export default function Navigation() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] bg-gradient-to-b from-[#05070E]/92 via-[#05070E]/55 to-transparent">
+    <header className="fixed inset-x-0 top-0 z-[60] bg-gradient-to-b from-[#170914]/92 via-[#170914]/58 to-transparent">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a
           href="#hero"
-          className="inline-flex min-h-[44px] items-center font-display text-xl italic tracking-[0.02em] text-[#F4F2EE] transition-colors hover:text-[#E8B4C4]"
+          className="inline-flex min-h-[44px] items-center font-display text-xl italic tracking-[0.02em] text-[#FDF5F8] transition-colors hover:text-[#F9C6DA]"
         >
           {SITE_CONTENT.title}
         </a>
@@ -48,7 +48,7 @@ export default function Navigation() {
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.12em] uppercase text-[#B5B9CC] transition-colors hover:text-[#F4F2EE]"
+              className="inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.12em] uppercase text-[#E6C9D8] transition-colors hover:text-[#FDF5F8]"
             >
               {link.label}
             </a>
@@ -61,7 +61,7 @@ export default function Navigation() {
           onClick={() => setMenuOpen(true)}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#6B7394] bg-[#0C1120] px-3.5 text-xs font-medium tracking-[0.1em] uppercase text-[#F4F2EE] transition-colors hover:border-[#E8B4C4] md:hidden"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#A36B88] bg-[#240F1F] px-3.5 text-xs font-medium tracking-[0.1em] uppercase text-[#FDF5F8] transition-colors hover:border-[#F9C6DA] md:hidden"
         >
           <Menu className="h-4 w-4" aria-hidden="true" />
           <span>Menu</span>
@@ -74,10 +74,10 @@ export default function Navigation() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#05070E] px-6 py-6 md:hidden"
+          className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#170914] px-6 py-6 md:hidden"
         >
           <div className="flex items-center justify-between">
-            <span className="font-display text-xl italic text-[#F4F2EE]">
+            <span className="font-display text-xl italic text-[#FDF5F8]">
               {SITE_CONTENT.title}
             </span>
             <button
@@ -85,7 +85,7 @@ export default function Navigation() {
               type="button"
               onClick={handleClose}
               aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[#6B7394] bg-[#0C1120] text-[#F4F2EE] hover:border-[#E8B4C4]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[#A36B88] bg-[#240F1F] text-[#FDF5F8] hover:border-[#F9C6DA]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -97,15 +97,15 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[52px] items-baseline gap-4 border-b border-[#6B7394]/35 py-3 font-display text-3xl font-light text-[#F4F2EE] transition-colors hover:text-[#E8B4C4]"
+                className="flex min-h-[52px] items-baseline gap-4 border-b border-[#A36B88]/40 py-3 font-display text-3xl font-light text-[#FDF5F8] transition-colors hover:text-[#F9C6DA]"
               >
-                <span className="text-sm italic text-[#C8C2E8]">0{idx + 1}</span>
+                <span className="text-sm italic text-[#F4A9C8]">0{idx + 1}</span>
                 <span>{link.label}</span>
               </a>
             ))}
           </nav>
 
-          <p className="text-xs text-[#B5B9CC]">
+          <p className="text-xs text-[#E6C9D8]">
             Press Escape or close to return to the solar system.
           </p>
         </div>

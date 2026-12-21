@@ -7,6 +7,67 @@ import StarField from './StarField';
 import Planet from './Planet';
 import WebGLErrorBoundary, { SpaceFallback, isWebGLAvailable } from './WebGLErrorBoundary';
 
+const nebulaVertexShader = `
+  varying vec3 vWorldDir;
+  void main() {
+    vWorldDir = normalize(position);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const nebulaFragmentShader = `
+  uniform float uTime;
+  varying vec3 vWorldDir;
+
+  float hash(vec3 p) {
+    p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+    p *= 17.0;
+    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+  }
+
+  float noise(vec3 x) {
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
+          mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+      mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+          mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
+      f.z
+    );
+  }
+
+  float fbm(vec3 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p = p * 2.02 + vec3(0.17, -0.11, 0.08);
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  void main() {
+    vec3 dir = normalize(vWorldDir);
+    float band = exp(-abs(dir.y * 2.1 + sin(dir.x * 2.0) * 0.28) * 2.0);
+    float cloud = fbm(dir * 2.8 + vec3(uTime * 0.012, 0.0, -uTime * 0.008));
+    float detail = fbm(dir * 5.6 - vec3(0.0, uTime * 0.01, 0.0));
+
+    vec3 deepPlum = vec3(0.09, 0.035, 0.08);
+    vec3 velvetRose = vec3(0.24, 0.075, 0.175);
+    vec3 dustyPink = vec3(0.49, 0.175, 0.34);
+    vec3 sakuraMist = vec3(0.74, 0.36, 0.55);
+
+    vec3 col = mix(deepPlum, velvetRose, smoothstep(0.18, 0.72, cloud * 0.7 + band * 0.45));
+    col = mix(col, dustyPink, smoothstep(0.42, 0.88, cloud * band * 1.35));
+    col = mix(col, sakuraMist, smoothstep(0.62, 0.96, detail * cloud * band * 1.45) * 0.42);
+
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
 const sunVertexShader = `
   varying vec3 vNormal;
   varying vec3 vPosition;
@@ -61,29 +122,15 @@ const sunFragmentShader = `
     float n = fbm(vPosition * 1.45 + vec3(uTime * 0.14, -uTime * 0.09, uTime * 0.07));
     float fresnel = pow(1.0 - max(0.0, dot(vNormal, vViewDir)), 2.2);
 
-    vec3 deepAmber = vec3(0.86, 0.45, 0.24);
-    vec3 warmGold = vec3(1.0, 0.84, 0.58);
-    vec3 whiteCore = vec3(1.18, 1.08, 0.94);
+    vec3 deepRose = vec3(0.88, 0.39, 0.56);
+    vec3 roseGold = vec3(1.0, 0.77, 0.80);
+    vec3 pearlCore = vec3(1.16, 1.05, 1.07);
 
-    vec3 color = mix(deepAmber, warmGold, smoothstep(0.24, 0.72, n));
-    color = mix(color, whiteCore, smoothstep(0.65, 0.95, n) * 0.55);
-    color += vec3(0.95, 0.72, 0.62) * fresnel * 0.65;
+    vec3 color = mix(deepRose, roseGold, smoothstep(0.24, 0.72, n));
+    color = mix(color, pearlCore, smoothstep(0.65, 0.95, n) * 0.55);
+    color += vec3(0.98, 0.64, 0.78) * fresnel * 0.65;
 
     gl_FragColor = vec4(color, 1.0);
-  }
-`;
-
-const coronaFragmentShader = `
-  varying vec2 vUv;
-
-  void main() {
-    float d = length(vUv - vec2(0.5)) * 2.0;
-    float edgeFade = pow(clamp(1.0 - d, 0.0, 1.0), 2.6);
-    float inner = exp(-d * 3.8) * 0.72;
-    float outer = exp(-d * 2.1) * 0.16;
-    float alpha = clamp((inner + outer) * edgeFade, 0.0, 1.0);
-    vec3 col = mix(vec3(0.92, 0.71, 0.77), vec3(1.0, 0.85, 0.62), clamp(1.0 - d * 1.1, 0.0, 1.0));
-    gl_FragColor = vec4(col, alpha);
   }
 `;
 
@@ -94,6 +141,48 @@ const coronaVertexShader = `
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
+
+const coronaFragmentShader = `
+  varying vec2 vUv;
+
+  void main() {
+    float d = length(vUv - vec2(0.5)) * 2.0;
+    float edgeFade = pow(clamp(1.0 - d, 0.0, 1.0), 2.6);
+    float inner = exp(-d * 3.8) * 0.74;
+    float outer = exp(-d * 2.1) * 0.18;
+    float alpha = clamp((inner + outer) * edgeFade, 0.0, 1.0);
+    vec3 col = mix(vec3(0.96, 0.54, 0.74), vec3(1.0, 0.84, 0.88), clamp(1.0 - d * 1.1, 0.0, 1.0));
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+function PinkNebulaDome({ motionPaused }) {
+  const timeRef = useRef(0);
+
+  const material = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      vertexShader: nebulaVertexShader,
+      fragmentShader: nebulaFragmentShader,
+      uniforms: { uTime: { value: 0 } },
+      side: THREE.BackSide,
+      depthWrite: false,
+    });
+  }, []);
+
+  useEffect(() => () => material.dispose(), [material]);
+
+  useFrame((_, delta) => {
+    if (motionPaused) return;
+    timeRef.current += Math.min(delta, 0.05);
+    material.uniforms.uTime.value = timeRef.current;
+  });
+
+  return (
+    <mesh material={material} scale={155}>
+      <sphereGeometry args={[1, 32, 32]} />
+    </mesh>
+  );
+}
 
 function Sun({ motionPaused }) {
   const coronaRef = useRef(null);
@@ -145,10 +234,10 @@ function Sun({ motionPaused }) {
       </mesh>
       <pointLight
         position={[0, 0, 0]}
-        intensity={48}
-        distance={75}
-        decay={1.45}
-        color="#FFE4BE"
+        intensity={50}
+        distance={78}
+        decay={1.4}
+        color="#FFE0EA"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
@@ -193,10 +282,10 @@ function DustBelt({ motionPaused }) {
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        color="#C8C2E8"
-        size={0.06}
+        color="#F9C6DA"
+        size={0.065}
         transparent
-        opacity={0.45}
+        opacity={0.56}
         sizeAttenuation
         depthWrite={false}
       />
@@ -209,17 +298,16 @@ function CameraChoreography({ scrollProgressRef, pointerRef, motionPaused }) {
   const smoothedScroll = useRef(0);
   const smoothedLook = useRef(new THREE.Vector3(0, -1.0, 0));
 
-  // Pull camera slightly further back on narrow portrait screens so the planets frame cleanly.
   const portraitPullback = size.width < 640 ? 6.5 : 0;
 
   const { posCurve, lookCurve } = useMemo(() => {
     const pos = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 5.2, 20.5 + portraitPullback),      // Hero overview: Sun sits cleanly in upper center
-      new THREE.Vector3(9.6, 3.8, 14.5 + portraitPullback),    // Glide past inner orbit, Sun framed off to the left
-      new THREE.Vector3(14.8, 4.6, -4.2),                      // Swing alongside ringed lavender giant Vespera
-      new THREE.Vector3(-8.5, 6.2, -16.8),                     // Cruise through quiet outer planets
-      new THREE.Vector3(-15.5, 8.2, 11.4),                     // Elevated orbital perspective for Our Memories
-      new THREE.Vector3(2.4, 8.8, 31.5 + portraitPullback),    // Distant serene finale vantage
+      new THREE.Vector3(0, 5.2, 20.5 + portraitPullback),
+      new THREE.Vector3(9.6, 3.8, 14.5 + portraitPullback),
+      new THREE.Vector3(14.8, 4.6, -4.2),
+      new THREE.Vector3(-8.5, 6.2, -16.8),
+      new THREE.Vector3(-15.5, 8.2, 11.4),
+      new THREE.Vector3(2.4, 8.8, 31.5 + portraitPullback),
     ]);
 
     const look = new THREE.CatmullRomCurve3([
@@ -287,7 +375,7 @@ export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }
 
   return (
     <WebGLErrorBoundary scrollProgressRef={scrollProgressRef}>
-      <div className="fixed inset-0 z-0 bg-[#05070E]" aria-hidden="true">
+      <div className="fixed inset-0 z-0 bg-[#170914]" aria-hidden="true">
         <Canvas
           shadows
           dpr={[1, 1.75]}
@@ -295,12 +383,13 @@ export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }
           gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
           onCreated={() => onReady?.()}
         >
-          <color attach="background" args={['#05070E']} />
-          <fog attach="fog" args={['#05070E', 38, 130]} />
+          <color attach="background" args={['#170914']} />
+          <fog attach="fog" args={['#1C0A18', 42, 140]} />
 
-          <ambientLight intensity={0.42} color="#C8C2E8" />
-          <hemisphereLight args={['#26386B', '#05070E', 0.58]} />
+          <ambientLight intensity={0.48} color="#FAD4E4" />
+          <hemisphereLight args={['#F4A9C8', '#240F1F', 0.68]} />
 
+          <PinkNebulaDome motionPaused={motionPaused} />
           <StarField count={3200} motionPaused={motionPaused} />
           <Sun motionPaused={motionPaused} />
           <DustBelt motionPaused={motionPaused} />
@@ -323,7 +412,7 @@ export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }
 
           <EffectComposer multisampling={0}>
             <Bloom
-              luminanceThreshold={0.85}
+              luminanceThreshold={0.84}
               mipmapBlur
               intensity={0.78}
               radius={0.58}

@@ -49,24 +49,24 @@ export function SpaceFallback({ scrollProgressRef }) {
       const h = window.innerHeight;
       const progress = scrollProgressRef?.current ?? 0;
 
-      ctx.fillStyle = '#05070E';
+      ctx.fillStyle = '#170914';
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle warm solar corona shifted gently by scroll depth.
+      // Subtle rose-gold solar corona shifted gently by scroll depth.
       const sunX = w * (0.52 - progress * 0.14);
       const sunY = h * (0.46 + progress * 0.08);
       const sunRadius = Math.min(w, h) * (0.14 - progress * 0.04);
 
       const corona = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunRadius * 2.8);
-      corona.addColorStop(0, 'rgba(246, 210, 152, 0.55)');
-      corona.addColorStop(0.28, 'rgba(232, 180, 196, 0.14)');
-      corona.addColorStop(0.62, 'rgba(17, 25, 51, 0.08)');
-      corona.addColorStop(1, 'rgba(5, 7, 14, 0)');
+      corona.addColorStop(0, 'rgba(255, 214, 224, 0.55)');
+      corona.addColorStop(0.28, 'rgba(244, 169, 200, 0.24)');
+      corona.addColorStop(0.62, 'rgba(112, 40, 84, 0.16)');
+      corona.addColorStop(1, 'rgba(23, 9, 20, 0)');
       ctx.fillStyle = corona;
       ctx.fillRect(0, 0, w, h);
 
       // Orbital guide ellipses for the 2D observatory fallback.
-      ctx.strokeStyle = 'rgba(200, 194, 232, 0.12)';
+      ctx.strokeStyle = 'rgba(244, 169, 200, 0.18)';
       ctx.lineWidth = 1;
       [0.24, 0.36, 0.5, 0.66].forEach((ratio) => {
         ctx.beginPath();
@@ -76,7 +76,7 @@ export function SpaceFallback({ scrollProgressRef }) {
 
       stars.forEach((s) => {
         const twinkle = 0.45 + 0.55 * Math.sin(time * 0.0014 + s.phase);
-        ctx.fillStyle = `rgba(244, 242, 238, ${twinkle * 0.72})`;
+        ctx.fillStyle = `rgba(253, 245, 248, ${twinkle * 0.78})`;
         ctx.beginPath();
         ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -93,7 +93,7 @@ export function SpaceFallback({ scrollProgressRef }) {
   }, [scrollProgressRef]);
 
   return (
-    <div className="fixed inset-0 z-0 bg-[#05070E]" aria-hidden="true">
+    <div className="fixed inset-0 z-0 bg-[#170914]" aria-hidden="true">
       <canvas ref={canvasRef} className="h-full w-full block" />
     </div>
   );

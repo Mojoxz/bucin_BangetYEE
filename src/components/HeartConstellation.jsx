@@ -89,7 +89,7 @@ export default function HeartConstellation({ isActive, motionPaused = false }) {
           else ctx.lineTo(px, py);
         });
         ctx.closePath();
-        ctx.strokeStyle = `rgba(232, 180, 196, ${0.24 * Math.min(1, (ease - 0.35) / 0.65)})`;
+        ctx.strokeStyle = `rgba(249, 198, 218, ${0.3 * Math.min(1, (ease - 0.35) / 0.65)})`;
         ctx.lineWidth = 0.85;
         ctx.stroke();
       }
@@ -97,9 +97,9 @@ export default function HeartConstellation({ isActive, motionPaused = false }) {
       // Soft focal radial aura behind the constellation heart (Glow accent #2 of R-13).
       if (ease > 0.45) {
         const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.15);
-        aura.addColorStop(0, `rgba(232, 180, 196, ${0.1 * ease})`);
-        aura.addColorStop(0.55, `rgba(200, 194, 232, ${0.04 * ease})`);
-        aura.addColorStop(1, 'rgba(5, 7, 14, 0)');
+        aura.addColorStop(0, `rgba(249, 198, 218, ${0.14 * ease})`);
+        aura.addColorStop(0.55, `rgba(244, 169, 200, ${0.06 * ease})`);
+        aura.addColorStop(1, 'rgba(23, 9, 20, 0)');
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, w, h);
       }
@@ -110,8 +110,8 @@ export default function HeartConstellation({ isActive, motionPaused = false }) {
         const twinkle = motionPaused ? 0.88 : 0.62 + 0.38 * Math.sin(time * 0.002 + s.phase);
 
         ctx.fillStyle = s.warm
-          ? `rgba(232, 180, 196, ${twinkle})`
-          : `rgba(244, 242, 238, ${twinkle * 0.92})`;
+          ? `rgba(249, 198, 218, ${twinkle})`
+          : `rgba(253, 245, 248, ${twinkle * 0.94})`;
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
         ctx.fill();

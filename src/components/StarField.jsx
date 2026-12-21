@@ -55,11 +55,11 @@ export default function StarField({ count = 3200, motionPaused = false }) {
     const phases = new Float32Array(count);
 
     const palette = [
-      new THREE.Color('#F4F2EE'),
-      new THREE.Color('#DCE4F7'),
-      new THREE.Color('#C8C2E8'),
-      new THREE.Color('#F6D9B7'),
-      new THREE.Color('#E8B4C4'),
+      new THREE.Color('#FDF5F8'),
+      new THREE.Color('#FDE0EC'),
+      new THREE.Color('#F4A9C8'),
+      new THREE.Color('#FFE0D8'),
+      new THREE.Color('#F9C6DA'),
     ];
 
     for (let i = 0; i < count; i++) {

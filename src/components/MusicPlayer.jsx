@@ -64,7 +64,7 @@ export default function MusicPlayer({ motionPaused, onToggleMotion }) {
       <audio ref={audioRef} src={SITE_CONTENT.audio.src} loop preload="none" />
 
       {/* Glassmorphism surface #1 (R-10 dose cap) */}
-      <div className="glass-accent flex items-center gap-2 rounded-sm border border-[#6B7394]/60 p-1.5 shadow-lg">
+      <div className="glass-accent flex items-center gap-2 rounded-sm border border-[#A36B88]/65 p-1.5 shadow-lg">
         <button
           type="button"
           onClick={togglePlayback}
@@ -77,8 +77,8 @@ export default function MusicPlayer({ motionPaused, onToggleMotion }) {
           title={SITE_CONTENT.audio.trackLabel}
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-sm px-3.5 text-xs font-medium tracking-[0.06em] transition-colors active:scale-[0.98] ${
             isPlaying
-              ? 'bg-[#E8B4C4] text-[#05070E]'
-              : 'bg-[#0C1120] text-[#F4F2EE] hover:text-[#E8B4C4]'
+              ? 'bg-[#F9C6DA] text-[#170914]'
+              : 'bg-[#240F1F] text-[#FDF5F8] hover:text-[#F9C6DA]'
           }`}
         >
           {isPlaying ? (
@@ -106,7 +106,7 @@ export default function MusicPlayer({ motionPaused, onToggleMotion }) {
           aria-pressed={motionPaused}
           aria-label={motionPaused ? 'Resume orbital motion' : 'Pause orbital motion'}
           title={motionPaused ? 'Resume orbital motion' : 'Pause orbital motion'}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#6B7394]/65 bg-[#0C1120] px-3 text-xs font-medium text-[#B5B9CC] transition-colors hover:border-[#C8C2E8] hover:text-[#F4F2EE] active:scale-[0.98]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#A36B88]/70 bg-[#240F1F] px-3 text-xs font-medium text-[#E6C9D8] transition-colors hover:border-[#F4A9C8] hover:text-[#FDF5F8] active:scale-[0.98]"
         >
           {motionPaused ? (
             <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

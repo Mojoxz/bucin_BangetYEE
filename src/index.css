@@ -4,23 +4,23 @@
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-void: #05070E;
-  --color-navy: #0C1120;
-  --color-navy-deep: #111933;
-  --color-starlight: #F4F2EE;
-  --color-silver: #B5B9CC;
-  --color-lavender: #C8C2E8;
-  --color-rose: #E8B4C4;
-  --color-border-subtle: #6B7394;
-  --color-paper: #F2EFEA;
-  --color-ink: #1A1D29;
-  --color-ink-muted: #4B4F63;
+  --color-void: #170914;
+  --color-velvet: #240F1F;
+  --color-velvet-deep: #31142A;
+  --color-starlight: #FDF5F8;
+  --color-blush-soft: #E6C9D8;
+  --color-sakura: #F4A9C8;
+  --color-petal: #F9C6DA;
+  --color-border-rose: #A36B88;
+  --color-paper: #FDF5F8;
+  --color-ink: #2B1224;
+  --color-ink-muted: #69445D;
 }
 
 @layer base {
   html {
-    background-color: #05070E;
-    color: #F4F2EE;
+    background-color: #170914;
+    color: #FDF5F8;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     color-scheme: dark;
@@ -32,7 +32,7 @@
     min-height: 100dvh;
     overflow-x: clip;
     background-color: transparent;
-    color: #F4F2EE;
+    color: #FDF5F8;
   }
 
   /* Base pointer cursor layer for all enabled interactive controls (R-39). */
@@ -65,7 +65,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #E8B4C4;
+    outline: 2px solid #F9C6DA;
     outline-offset: 3px;
     border-radius: 3px;
   }
@@ -82,8 +82,8 @@
   top: -100px;
   left: 1rem;
   z-index: 120;
-  background-color: #F4F2EE;
-  color: #05070E;
+  background-color: #FDF5F8;
+  color: #170914;
   font-weight: 600;
   font-size: 0.875rem;
   padding: 0.75rem 1.25rem;
@@ -98,7 +98,7 @@
 
 /* Restricted to the floating audio/motion dock and lightbox bar (R-10 dose cap). */
 .glass-accent {
-  background-color: rgba(12, 17, 32, 0.78);
+  background-color: rgba(36, 15, 31, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -107,9 +107,8 @@
   font-family: var(--font-serif);
 }
 
-/* Native dialog modal backdrop */
 dialog.memory-lightbox::backdrop {
-  background-color: rgba(5, 7, 14, 0.92);
+  background-color: rgba(23, 9, 20, 0.92);
   backdrop-filter: blur(8px);
 }
 
@@ -117,15 +116,14 @@ dialog.memory-lightbox[open] {
   display: flex;
 }
 
-/* Polaroid paper elevation */
 .polaroid-frame {
-  background-color: #F2EFEA;
-  color: #1A1D29;
-  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.72);
+  background-color: #FDF5F8;
+  color: #2B1224;
+  box-shadow: 0 28px 60px -18px rgba(10, 2, 8, 0.78);
 }
 
 .photo-elevation {
-  box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.78);
+  box-shadow: 0 32px 70px -24px rgba(10, 2, 8, 0.82);
 }
 
 @media (prefers-reduced-motion: reduce) {

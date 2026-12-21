@@ -85,7 +85,7 @@ export default function CustomCursor({ disabled = false }) {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90]">
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 h-5 w-5 rounded-full border border-[#C8C2E8]/55 opacity-0 transition-opacity duration-300"
+        className="fixed top-0 left-0 h-5 w-5 rounded-full border border-[#F4A9C8]/60 opacity-0 transition-opacity duration-300"
       />
       <svg
         ref={starRef}
@@ -97,7 +97,7 @@ export default function CustomCursor({ disabled = false }) {
       >
         <path
           d="M7 0.5L8.2 5.8L13.5 7L8.2 8.2L7 13.5L5.8 8.2L0.5 7L5.8 5.8L7 0.5Z"
-          fill="#E8B4C4"
+          fill="#F9C6DA"
         />
       </svg>
     </div>

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
-import { SITE_CONTENT } from '../data/memories';
+import { MEMORIES, SITE_CONTENT } from '../data/memories';
 import HeartConstellation from '../components/HeartConstellation';
 
 export default function FinalSection({ motionPaused = false }) {
@@ -23,7 +23,7 @@ export default function FinalSection({ motionPaused = false }) {
       className="relative z-10 flex min-h-[100dvh] flex-col justify-between px-5 pt-24 pb-28 sm:px-8 sm:pt-32 sm:pb-24"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,7,14,0.84)_0%,rgba(5,7,14,0.52)_48%,rgba(5,7,14,0.12)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(23,9,20,0.84)_0%,rgba(23,9,20,0.52)_48%,rgba(23,9,20,0.12)_100%)]"
         aria-hidden="true"
       />
 
@@ -32,7 +32,7 @@ export default function FinalSection({ motionPaused = false }) {
 
         <h2
           id="finale-heading"
-          className="mt-4 font-display font-light text-[#F4F2EE]"
+          className="mt-4 font-display font-light text-[#FDF5F8]"
           style={{ fontSize: 'clamp(2.25rem, 6vw, 4.65rem)', lineHeight: 1.1 }}
         >
           <motion.span
@@ -49,7 +49,7 @@ export default function FinalSection({ motionPaused = false }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 1.0, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-1 block italic text-[#E8B4C4]"
+            className="mt-1 block italic text-[#F9C6DA]"
           >
             {SITE_CONTENT.finale.line2}
           </motion.span>
@@ -60,7 +60,7 @@ export default function FinalSection({ motionPaused = false }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.9, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 max-w-lg text-base leading-relaxed text-[#B5B9CC] sm:text-lg"
+          className="mt-6 max-w-lg text-base leading-relaxed text-[#E6C9D8] sm:text-lg"
         >
           {SITE_CONTENT.finale.closingNote}
         </motion.p>
@@ -75,7 +75,7 @@ export default function FinalSection({ motionPaused = false }) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex min-h-[48px] items-center gap-2.5 rounded-sm border border-[#6B7394] bg-[#0C1120] px-7 py-3 text-sm font-medium tracking-[0.06em] text-[#F4F2EE] transition-colors hover:border-[#E8B4C4] hover:text-[#E8B4C4] active:scale-[0.98]"
+            className="inline-flex min-h-[48px] items-center gap-2.5 rounded-sm border border-[#A36B88] bg-[#240F1F] px-7 py-3 text-sm font-medium tracking-[0.06em] text-[#FDF5F8] transition-colors hover:border-[#F9C6DA] hover:text-[#F9C6DA] active:scale-[0.98]"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
             <span>{SITE_CONTENT.finale.backToTopLabel}</span>
@@ -83,18 +83,18 @@ export default function FinalSection({ motionPaused = false }) {
         </motion.div>
       </div>
 
-      <footer className="relative z-10 mx-auto mt-16 flex w-full max-w-6xl flex-col items-center justify-between gap-4 border-t border-[#6B7394]/35 pt-6 text-xs text-[#B5B9CC] sm:flex-row sm:pr-72">
-        <span className="font-display text-base italic text-[#F4F2EE]">
+      <footer className="relative z-10 mx-auto mt-16 flex w-full max-w-6xl flex-col items-center justify-between gap-4 border-t border-[#A36B88]/40 pt-6 text-xs text-[#E6C9D8] sm:flex-row sm:pr-72">
+        <span className="font-display text-base italic text-[#FDF5F8]">
           {SITE_CONTENT.title}
         </span>
         <nav aria-label="Footer section links" className="flex flex-wrap items-center justify-center gap-6">
-          <a href="#hero" className="py-2 transition-colors hover:text-[#F4F2EE]">
+          <a href="#hero" className="py-2 transition-colors hover:text-[#FDF5F8]">
             Solar System
           </a>
-          <a href="#moments" className="py-2 transition-colors hover:text-[#F4F2EE]">
-            12 Moments
+          <a href="#moments" className="py-2 transition-colors hover:text-[#FDF5F8]">
+            {MEMORIES.length} Moments
           </a>
-          <a href="#memories" className="py-2 transition-colors hover:text-[#F4F2EE]">
+          <a href="#memories" className="py-2 transition-colors hover:text-[#FDF5F8]">
             Constellation
           </a>
         </nav>

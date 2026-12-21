@@ -20,7 +20,6 @@ export default function UniverseSection({ onSelectMemory, motionPaused = false }
       aria-labelledby="universe-heading"
       className="relative z-10 pt-20 pb-24 sm:pt-32 sm:pb-36"
     >
-      {/* Atmospheric scroll prelude letting the 3D camera swoop into the inner planetary plane */}
       <div
         ref={preludeRef}
         className="mx-auto flex min-h-[68dvh] max-w-4xl flex-col items-center justify-center px-5 text-center sm:px-8"
@@ -31,19 +30,19 @@ export default function UniverseSection({ onSelectMemory, motionPaused = false }
               ? { opacity: 1, y: 0, filter: 'none' }
               : { opacity: preludeOpacity, y: preludeY, filter: preludeBlur }
           }
-          className="rounded-sm bg-[#05070E]/84 px-6 py-10 sm:px-12 sm:py-14"
+          className="rounded-sm bg-[#170914]/84 px-6 py-10 sm:px-12 sm:py-14"
         >
-          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#C8C2E8]">
+          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#F4A9C8]">
             {SITE_CONTENT.universe.preludeLabel}
           </p>
           <h2
             id="universe-heading"
-            className="mt-4 font-display font-light text-[#F4F2EE]"
+            className="mt-4 font-display font-light text-[#FDF5F8]"
             style={{ fontSize: 'clamp(1.9rem, 4.4vw, 3.35rem)', lineHeight: 1.15 }}
           >
             {SITE_CONTENT.universe.preludeHeading}
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#B5B9CC] sm:text-base">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#E6C9D8] sm:text-base">
             {SITE_CONTENT.universe.preludeBody}
           </p>
         </motion.div>

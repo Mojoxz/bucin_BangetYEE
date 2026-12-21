@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { RotateCw } from 'lucide-react';
+import { MEMORIES } from '../data/memories';
 
 function MemoryImageFrame({ memory, onOpen, className = '', imgClassName = '', aspectStyle }) {
   const [status, setStatus] = useState('loading');
@@ -10,27 +11,27 @@ function MemoryImageFrame({ memory, onOpen, className = '', imgClassName = '', a
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#0C1120] ${className}`}
+      className={`relative overflow-hidden bg-[#240F1F] ${className}`}
       style={aspectStyle}
     >
       {status === 'loading' && (
         <div
-          className="absolute inset-0 flex items-center justify-center bg-[#0C1120] px-4 text-center"
+          className="absolute inset-0 flex items-center justify-center bg-[#240F1F] px-4 text-center"
           aria-live="polite"
         >
-          <span className="text-xs tracking-[0.14em] uppercase text-[#B5B9CC]">
+          <span className="text-xs tracking-[0.14em] uppercase text-[#E6C9D8]">
             Loading memory {memory.number}
           </span>
         </div>
       )}
 
       {status === 'error' ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border border-[#6B7394] bg-[#0C1120] p-6 text-center">
-          <p className="font-display text-lg text-[#F4F2EE]">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border border-[#A36B88] bg-[#240F1F] p-6 text-center">
+          <p className="font-display text-lg text-[#FDF5F8]">
             Photo slot {memory.number} is unavailable
           </p>
-          <p className="max-w-xs text-xs leading-relaxed text-[#B5B9CC]">
-            Place your image at <code className="text-[#C8C2E8]">public{memory.image}</code> to display this memory.
+          <p className="max-w-xs text-xs leading-relaxed text-[#E6C9D8]">
+            Place your image at <code className="text-[#F4A9C8]">public{memory.image}</code> to display this memory.
           </p>
           <button
             type="button"
@@ -38,7 +39,7 @@ function MemoryImageFrame({ memory, onOpen, className = '', imgClassName = '', a
               setStatus('loading');
               setAttempt((n) => n + 1);
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#6B7394] px-4 py-2 text-xs font-medium text-[#F4F2EE] transition-colors hover:border-[#E8B4C4] hover:text-[#E8B4C4] active:scale-[0.98]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#A36B88] px-4 py-2 text-xs font-medium text-[#FDF5F8] transition-colors hover:border-[#F9C6DA] hover:text-[#F9C6DA] active:scale-[0.98]"
           >
             <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
             Retry loading
@@ -64,8 +65,8 @@ function MemoryImageFrame({ memory, onOpen, className = '', imgClassName = '', a
               status === 'loaded' ? 'opacity-100' : 'opacity-0'
             } ${imgClassName}`}
           />
-          <span className="pointer-events-none absolute inset-0 border border-[#F4F2EE]/10 transition-colors duration-500 group-hover:border-[#E8B4C4]/45" />
-          <span className="pointer-events-none absolute right-3 bottom-3 rounded-sm bg-[#05070E]/85 px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[#F4F2EE] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="pointer-events-none absolute inset-0 border border-[#FDF5F8]/12 transition-colors duration-500 group-hover:border-[#F9C6DA]/55" />
+          <span className="pointer-events-none absolute right-3 bottom-3 rounded-sm bg-[#170914]/88 px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[#FDF5F8] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
             View frame
           </span>
         </button>
@@ -104,6 +105,7 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
     : null;
 
   const aspectRatio = `${memory.width} / ${memory.height}`;
+  const totalCount = String(MEMORIES.length).padStart(2, '0');
 
   if (memory.layout === 'orbital-reveal') {
     return (
@@ -118,11 +120,11 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
           }
           className="space-y-6"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#6B7394]/45 pb-3">
-            <span className="font-display text-2xl italic text-[#E8B4C4] sm:text-3xl">
-              {memory.number} / 12
+          <div className="flex flex-wrap items-baseline justify-between gap-3 rounded-sm border-b border-[#A36B88]/50 bg-[#170914]/75 px-4 py-3">
+            <span className="font-display text-2xl italic text-[#F9C6DA] sm:text-3xl">
+              {memory.number} / {totalCount}
             </span>
-            <span className="text-xs tracking-[0.14em] uppercase text-[#C8C2E8]">
+            <span className="text-xs tracking-[0.14em] uppercase text-[#F4A9C8]">
               {memory.orbitLabel}
             </span>
           </div>
@@ -138,7 +140,7 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
             />
           </motion.div>
 
-          <p className="max-w-2xl rounded-sm bg-[#05070E]/82 px-5 py-3.5 font-display text-2xl leading-snug font-light text-[#F4F2EE] sm:text-3xl md:text-4xl">
+          <p className="max-w-2xl rounded-sm bg-[#170914]/84 px-5 py-3.5 font-display text-2xl leading-snug font-light text-[#FDF5F8] sm:text-3xl md:text-4xl">
             {memory.caption}
           </p>
         </motion.div>
@@ -155,15 +157,15 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
       >
         <motion.div
           style={staticMotion || { opacity, y: parallaxY }}
-          className={`space-y-4 rounded-sm bg-[#05070E]/84 p-6 md:col-span-5 ${isRight ? 'md:order-1' : 'md:order-2'}`}
+          className={`space-y-4 rounded-sm bg-[#170914]/84 p-6 md:col-span-5 ${isRight ? 'md:order-1' : 'md:order-2'}`}
         >
-          <p className="text-xs tracking-[0.14em] uppercase text-[#C8C2E8]">
+          <p className="text-xs tracking-[0.14em] uppercase text-[#F4A9C8]">
             {memory.number} / {memory.orbitLabel}
           </p>
-          <p className="font-display text-2xl leading-snug font-light text-[#F4F2EE] sm:text-3xl md:text-[2.15rem]">
+          <p className="font-display text-2xl leading-snug font-light text-[#FDF5F8] sm:text-3xl md:text-[2.15rem]">
             {memory.caption}
           </p>
-          <p className="text-sm leading-relaxed text-[#B5B9CC]">
+          <p className="text-sm leading-relaxed text-[#E6C9D8]">
             Select the print to view it in full frame.
           </p>
         </motion.div>
@@ -191,10 +193,10 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
               className="rounded-[2px]"
             />
             <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
-              <span className="font-display text-lg italic text-[#1A1D29]">
+              <span className="font-display text-lg italic text-[#2B1224]">
                 No. {memory.number}
               </span>
-              <span className="text-xs tracking-[0.1em] uppercase text-[#4B4F63]">
+              <span className="text-xs tracking-[0.1em] uppercase text-[#69445D]">
                 {memory.orbitLabel}
               </span>
             </div>
@@ -216,11 +218,11 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
             onOpen={onOpen}
             aspectStyle={{ aspectRatio }}
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#05070E]/95 via-[#05070E]/70 to-transparent px-5 pt-16 pb-6 sm:px-10 sm:pt-24 sm:pb-9">
-            <span className="block text-xs tracking-[0.14em] uppercase text-[#E8B4C4]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#170914]/95 via-[#170914]/72 to-transparent px-5 pt-16 pb-6 sm:px-10 sm:pt-24 sm:pb-9">
+            <span className="block text-xs tracking-[0.14em] uppercase text-[#F9C6DA]">
               {memory.number} / {memory.orbitLabel}
             </span>
-            <p className="mt-2 max-w-2xl font-display text-2xl leading-snug text-[#F4F2EE] sm:text-4xl">
+            <p className="mt-2 max-w-2xl font-display text-2xl leading-snug text-[#FDF5F8] sm:text-4xl">
               {memory.caption}
             </p>
           </div>
@@ -236,17 +238,17 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
           style={staticMotion || { opacity, y: parallaxY }}
           className="flex flex-col items-center text-center"
         >
-          <span className="text-xs tracking-[0.14em] uppercase text-[#C8C2E8]">
+          <span className="rounded-sm bg-[#170914]/82 px-3 py-1 text-xs tracking-[0.14em] uppercase text-[#F4A9C8]">
             {memory.number} / {memory.orbitLabel}
           </span>
-          <div className="photo-elevation mt-6 w-full max-w-[380px] overflow-hidden rounded-sm border border-[#6B7394]/40">
+          <div className="photo-elevation mt-6 w-full max-w-[380px] overflow-hidden rounded-sm border border-[#A36B88]/45">
             <MemoryImageFrame
               memory={memory}
               onOpen={onOpen}
               aspectStyle={{ aspectRatio }}
             />
           </div>
-          <p className="mt-7 max-w-xl rounded-sm bg-[#05070E]/84 px-6 py-4 font-display text-2xl leading-snug font-light text-[#F4F2EE] sm:text-3xl">
+          <p className="mt-7 max-w-xl rounded-sm bg-[#170914]/84 px-6 py-4 font-display text-2xl leading-snug font-light text-[#FDF5F8] sm:text-3xl">
             {memory.caption}
           </p>
         </motion.div>
@@ -262,18 +264,18 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
           style={staticMotion || { opacity, y: parallaxY, filter: blurFilter }}
           className="space-y-4"
         >
-          <div className="photo-elevation overflow-hidden rounded-sm border border-[#6B7394]/35">
+          <div className="photo-elevation overflow-hidden rounded-sm border border-[#A36B88]/40">
             <MemoryImageFrame
               memory={memory}
               onOpen={onOpen}
               aspectStyle={{ aspectRatio }}
             />
           </div>
-          <div className="flex items-baseline gap-3 rounded-sm bg-[#05070E]/84 px-4 py-3">
-            <span className="font-display text-xl italic text-[#E8B4C4]">
+          <div className="flex items-baseline gap-3 rounded-sm bg-[#170914]/84 px-4 py-3">
+            <span className="font-display text-xl italic text-[#F9C6DA]">
               {memory.number}
             </span>
-            <p className="font-display text-xl leading-snug text-[#F4F2EE] sm:text-2xl">
+            <p className="font-display text-xl leading-snug text-[#FDF5F8] sm:text-2xl">
               {memory.caption}
             </p>
           </div>
@@ -282,7 +284,7 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
     );
   }
 
-  // Asymmetric floating and split horizon editorial compositions (03, 08, 09, 10, 12).
+  // Asymmetric floating and split horizon editorial compositions.
   const alignRight =
     memory.layout === 'floating-right' || memory.layout === 'split-horizon';
   const isWideFinal = memory.layout === 'finale-horizon';
@@ -319,7 +321,7 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
         >
           <motion.div
             style={motionPaused ? undefined : { rotateY: subtleRotateY }}
-            className="photo-elevation overflow-hidden rounded-sm border border-[#6B7394]/35"
+            className="photo-elevation overflow-hidden rounded-sm border border-[#A36B88]/40"
           >
             <MemoryImageFrame
               memory={memory}
@@ -332,18 +334,18 @@ export default function MemoryCard({ memory, onOpen, motionPaused = false }) {
         <div
           className={
             isWideFinal
-              ? 'flex flex-col justify-between gap-4 rounded-sm border-t border-[#6B7394]/40 bg-[#05070E]/84 px-6 py-5 sm:flex-row sm:items-baseline'
-              : `space-y-3 rounded-sm bg-[#05070E]/84 p-6 ${
+              ? 'flex flex-col justify-between gap-4 rounded-sm border-t border-[#A36B88]/45 bg-[#170914]/84 px-6 py-5 sm:flex-row sm:items-baseline'
+              : `space-y-3 rounded-sm bg-[#170914]/84 p-6 ${
                   alignRight
                     ? 'md:order-1 md:col-span-4 md:text-right'
                     : 'md:order-2 md:col-span-5'
                 }`
           }
         >
-          <span className="inline-block text-xs tracking-[0.14em] uppercase text-[#C8C2E8]">
+          <span className="inline-block text-xs tracking-[0.14em] uppercase text-[#F4A9C8]">
             {memory.number} / {memory.orbitLabel}
           </span>
-          <p className="font-display text-2xl leading-snug font-light text-[#F4F2EE] sm:text-3xl">
+          <p className="font-display text-2xl leading-snug font-light text-[#FDF5F8] sm:text-3xl">
             {memory.caption}
           </p>
         </div>

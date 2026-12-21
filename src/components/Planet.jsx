@@ -134,18 +134,18 @@ function createRingTexture(primary, secondary) {
   const ctx = canvas.getContext('2d');
 
   const grad = ctx.createLinearGradient(0, 0, 512, 0);
-  grad.addColorStop(0.0, 'rgba(200,194,232,0)');
+  grad.addColorStop(0.0, 'rgba(249,198,218,0)');
   grad.addColorStop(0.14, primary);
-  grad.addColorStop(0.32, 'rgba(200,194,232,0.12)');
+  grad.addColorStop(0.32, 'rgba(249,198,218,0.15)');
   grad.addColorStop(0.48, secondary);
   grad.addColorStop(0.68, primary);
-  grad.addColorStop(0.84, 'rgba(200,194,232,0.18)');
-  grad.addColorStop(1.0, 'rgba(200,194,232,0)');
+  grad.addColorStop(0.84, 'rgba(249,198,218,0.2)');
+  grad.addColorStop(1.0, 'rgba(249,198,218,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 32);
 
   // Fine concentric ring divisions.
-  ctx.fillStyle = 'rgba(5, 7, 14, 0.55)';
+  ctx.fillStyle = 'rgba(23, 9, 20, 0.55)';
   [120, 195, 290, 385, 430].forEach((x) => {
     ctx.fillRect(x, 0, 4, 32);
   });
@@ -239,7 +239,7 @@ export default function Planet({
   return (
     <group rotation={[planet.inclination * 0.6, 0, planet.inclination * 0.4]}>
       <lineLoop geometry={orbitGeo}>
-        <lineBasicMaterial color="#C8C2E8" transparent opacity={0.22} />
+        <lineBasicMaterial color="#F4A9C8" transparent opacity={0.26} />
       </lineLoop>
 
       <group ref={orbitGroupRef}>
@@ -278,7 +278,7 @@ export default function Planet({
           <group ref={moonRef}>
             <mesh position={[planet.size * 1.9, planet.size * 0.25, 0]} castShadow receiveShadow>
               <sphereGeometry args={[planet.size * 0.2, 20, 20]} />
-              <meshStandardMaterial color="#D8D4DF" roughness={0.92} metalness={0.04} />
+              <meshStandardMaterial color="#F5DCE6" roughness={0.9} metalness={0.04} />
             </mesh>
           </group>
         )}
