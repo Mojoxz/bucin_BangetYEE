@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-void: #05070E;
+  --color-navy: #0C1120;
+  --color-navy-deep: #111933;
+  --color-starlight: #F4F2EE;
+  --color-silver: #B5B9CC;
+  --color-lavender: #C8C2E8;
+  --color-rose: #E8B4C4;
+  --color-border-subtle: #6B7394;
+  --color-paper: #F2EFEA;
+  --color-ink: #1A1D29;
+  --color-ink-muted: #4B4F63;
+}
+
+@layer base {
+  html {
+    background-color: #05070E;
+    color: #F4F2EE;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: transparent;
+    color: #F4F2EE;
+  }
+
+  /* Base pointer cursor layer for all enabled interactive controls (R-39). */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E8B4C4;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 120;
+  background-color: #F4F2EE;
+  color: #05070E;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Restricted to the floating audio/motion dock and lightbox bar (R-10 dose cap). */
+.glass-accent {
+  background-color: rgba(12, 17, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Native dialog modal backdrop */
+dialog.memory-lightbox::backdrop {
+  background-color: rgba(5, 7, 14, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+dialog.memory-lightbox[open] {
+  display: flex;
+}
+
+/* Polaroid paper elevation */
+.polaroid-frame {
+  background-color: #F2EFEA;
+  color: #1A1D29;
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.72);
+}
+
+.photo-elevation {
+  box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

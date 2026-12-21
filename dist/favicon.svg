@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2D6" />
+      <stop offset="48%" stop-color="#F6D298" />
+      <stop offset="100%" stop-color="#E5A96F" />
+    </radialGradient>
+    <radialGradient id="corona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F6D298" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#E8B4C4" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#05070E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="#05070E" />
+  <circle cx="32" cy="32" r="24" fill="url(#corona)" />
+
+  <ellipse
+    cx="32"
+    cy="32"
+    rx="23"
+    ry="10.5"
+    transform="rotate(-24 32 32)"
+    stroke="#C8C2E8"
+    stroke-opacity="0.72"
+    stroke-width="2"
+  />
+
+  <circle cx="32" cy="32" r="10.5" fill="url(#sunGlow)" />
+  <circle cx="51" cy="23.5" r="4.2" fill="#E8B4C4" />
+  <circle cx="15" cy="18" r="1.5" fill="#F4F2EE" fill-opacity="0.85" />
+  <circle cx="48" cy="48" r="1.2" fill="#C8C2E8" fill-opacity="0.8" />
+</svg>
