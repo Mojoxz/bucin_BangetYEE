@@ -27,31 +27,21 @@ export default function CustomCursor({ disabled = false }) {
     let idleTimer = 0;
     let frameId = 0;
 
-    const scheduleIdleFade = () => {
-      window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => {
-        visible = false;
-      }, 1400);
-    };
-
-    const onMove = (e) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-      visible = true;
-      const el = e.target;
-      isHoveringControl = Boolean(
-        el && el.closest && el.closest('a[href], button, [role="button"]')
-      );
-      scheduleIdleFade();
-    };
-
-    const onHide = () => {
-      visible = false;
+    const applyOpacity = () => {
+      if (starRef.current) {
+        starRef.current.style.opacity = visible ? '0.9' : '0';
+      }
+      if (ringRef.current) {
+        ringRef.current.style.opacity = visible ? (isHoveringControl ? '0.68' : '0.35') : '0';
+      }
     };
 
     const tick = () => {
-      ring.x += (target.x - ring.x) * 0.18;
-      ring.y += (target.y - ring.y) * 0.18;
+      frameId = 0;
+      const dx = target.x - ring.x;
+      const dy = target.y - ring.y;
+      ring.x += dx * 0.2;
+      ring.y += dy * 0.2;
 
       if (starRef.current) {
         starRef.current.style.opacity = visible ? '0.9' : '0';
@@ -62,17 +52,55 @@ export default function CustomCursor({ disabled = false }) {
         ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0) translate(-50%, -50%) scale(${isHoveringControl ? 1.35 : 1})`;
       }
 
-      frameId = window.requestAnimationFrame(tick);
+      // Stop the loop once the cursor is settled or hidden during scroll.
+      if (visible && (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25)) {
+        frameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const ensureLoop = () => {
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const scheduleIdleFade = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        visible = false;
+        applyOpacity();
+      }, 1400);
+    };
+
+    const onMove = (e) => {
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!visible) {
+        ring.x = target.x;
+        ring.y = target.y;
+      }
+      visible = true;
+      const el = e.target;
+      isHoveringControl = Boolean(
+        el && el.closest && el.closest('a[href], button, [role="button"]')
+      );
+      scheduleIdleFade();
+      ensureLoop();
+    };
+
+    const onHide = () => {
+      if (!visible) return;
+      visible = false;
+      applyOpacity();
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onHide, { passive: true });
     document.addEventListener('mouseleave', onHide);
-    frameId = window.requestAnimationFrame(tick);
 
     return () => {
       window.clearTimeout(idleTimer);
-      window.cancelAnimationFrame(frameId);
+      if (frameId) window.cancelAnimationFrame(frameId);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onHide);
       document.removeEventListener('mouseleave', onHide);

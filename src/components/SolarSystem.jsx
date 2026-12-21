@@ -41,7 +41,7 @@ const nebulaFragmentShader = `
   float fbm(vec3 p) {
     float v = 0.0;
     float a = 0.5;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise(p);
       p = p * 2.02 + vec3(0.17, -0.11, 0.08);
       a *= 0.5;
@@ -53,7 +53,7 @@ const nebulaFragmentShader = `
     vec3 dir = normalize(vWorldDir);
     float band = exp(-abs(dir.y * 2.1 + sin(dir.x * 2.0) * 0.28) * 2.0);
     float cloud = fbm(dir * 2.8 + vec3(uTime * 0.012, 0.0, -uTime * 0.008));
-    float detail = fbm(dir * 5.6 - vec3(0.0, uTime * 0.01, 0.0));
+    float mistWave = 0.5 + 0.5 * sin(dir.x * 6.0 - dir.z * 4.5 + cloud * 4.2 - uTime * 0.08);
 
     vec3 deepPlum = vec3(0.09, 0.035, 0.08);
     vec3 velvetRose = vec3(0.24, 0.075, 0.175);
@@ -62,7 +62,7 @@ const nebulaFragmentShader = `
 
     vec3 col = mix(deepPlum, velvetRose, smoothstep(0.18, 0.72, cloud * 0.7 + band * 0.45));
     col = mix(col, dustyPink, smoothstep(0.42, 0.88, cloud * band * 1.35));
-    col = mix(col, sakuraMist, smoothstep(0.62, 0.96, detail * cloud * band * 1.45) * 0.42);
+    col = mix(col, sakuraMist, smoothstep(0.58, 0.94, mistWave * cloud * band * 1.38) * 0.42);
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -110,7 +110,7 @@ const sunFragmentShader = `
   float fbm(vec3 p) {
     float v = 0.0;
     float a = 0.5;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise(p);
       p = p * 2.05 + vec3(0.12);
       a *= 0.5;
@@ -227,7 +227,7 @@ function Sun({ motionPaused }) {
   return (
     <group>
       <mesh material={sunMat}>
-        <sphereGeometry args={[1.65, 56, 56]} />
+        <sphereGeometry args={[1.65, 40, 40]} />
       </mesh>
       <mesh ref={coronaRef} material={coronaMat} scale={7.8}>
         <planeGeometry args={[1, 1]} />
@@ -239,8 +239,8 @@ function Sun({ motionPaused }) {
         decay={1.4}
         color="#FFE0EA"
         castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
+        shadow-mapSize-width={512}
+        shadow-mapSize-height={512}
         shadow-bias={-0.0005}
       />
     </group>
@@ -328,7 +328,7 @@ function CameraChoreography({ scrollProgressRef, pointerRef, motionPaused }) {
   useFrame((_, delta) => {
     const clamped = Math.min(delta, 0.05);
     const rawScroll = THREE.MathUtils.clamp(scrollProgressRef?.current ?? 0, 0, 1);
-    const damp = motionPaused ? 1 : 1 - Math.exp(-clamped * 3.8);
+    const damp = motionPaused ? 1 : 1 - Math.exp(-clamped * 5.4);
     smoothedScroll.current = THREE.MathUtils.lerp(smoothedScroll.current, rawScroll, damp);
 
     posCurve.getPointAt(smoothedScroll.current, targetPos);
@@ -340,8 +340,8 @@ function CameraChoreography({ scrollProgressRef, pointerRef, motionPaused }) {
     targetPos.x += px * 1.45;
     targetPos.y += py * 0.85;
 
-    camera.position.lerp(targetPos, motionPaused ? 0.3 : 1 - Math.exp(-clamped * 4.5));
-    smoothedLook.current.lerp(targetLook, motionPaused ? 0.3 : 1 - Math.exp(-clamped * 4.5));
+    camera.position.lerp(targetPos, motionPaused ? 0.3 : 1 - Math.exp(-clamped * 6.0));
+    smoothedLook.current.lerp(targetLook, motionPaused ? 0.3 : 1 - Math.exp(-clamped * 6.0));
     camera.lookAt(smoothedLook.current);
   });
 
@@ -351,6 +351,10 @@ function CameraChoreography({ scrollProgressRef, pointerRef, motionPaused }) {
 export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }) {
   const pointerRef = useRef({ x: 0, y: 0 });
   const webglSupported = useMemo(() => isWebGLAvailable(), []);
+  const isCompactViewport = useMemo(
+    () => typeof window !== 'undefined' && window.innerWidth < 768,
+    []
+  );
 
   useEffect(() => {
     if (!webglSupported) {
@@ -378,9 +382,9 @@ export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }
       <div className="fixed inset-0 z-0 bg-[#170914]" aria-hidden="true">
         <Canvas
           shadows
-          dpr={[1, 1.75]}
+          dpr={isCompactViewport ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 5.2, 20.5], fov: 44, near: 0.2, far: 260 }}
-          gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
+          gl={{ antialias: !isCompactViewport, powerPreference: 'high-performance', alpha: false }}
           onCreated={() => onReady?.()}
         >
           <color attach="background" args={['#170914']} />
@@ -390,7 +394,7 @@ export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }
           <hemisphereLight args={['#F4A9C8', '#240F1F', 0.68]} />
 
           <PinkNebulaDome motionPaused={motionPaused} />
-          <StarField count={3200} motionPaused={motionPaused} />
+          <StarField count={isCompactViewport ? 1800 : 2600} motionPaused={motionPaused} />
           <Sun motionPaused={motionPaused} />
           <DustBelt motionPaused={motionPaused} />
 
@@ -410,10 +414,11 @@ export default function SolarSystem({ scrollProgressRef, motionPaused, onReady }
             motionPaused={motionPaused}
           />
 
-          <EffectComposer multisampling={0}>
+          <EffectComposer multisampling={0} enableNormalPass={false}>
             <Bloom
               luminanceThreshold={0.84}
               mipmapBlur
+              resolutionScale={0.5}
               intensity={0.78}
               radius={0.58}
             />

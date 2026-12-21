@@ -9,10 +9,14 @@ const NAV_LINKS = [
   { href: '#finale', label: 'Finale' },
 ];
 
-export default function Navigation() {
+export default function Navigation({ onMenuOpenChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
+
+  useEffect(() => {
+    onMenuOpenChange?.(menuOpen);
+  }, [menuOpen, onMenuOpenChange]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;

@@ -165,6 +165,7 @@ export default function Planet({
   const meshRef = useRef(null);
   const moonRef = useRef(null);
   const angleRef = useRef(planet.angleOffset);
+  const smoothedScrollRef = useRef(0);
 
   const { map, bumpMap, ringMap, atmosphereMat, orbitGeo } = useMemo(() => {
     const textures = createPlanetTextures(planet.palette, planet.style, 1009 + index * 313);
@@ -223,8 +224,15 @@ export default function Planet({
       }
     }
 
-    // Add gentle scroll-driven orbital progression so planets shift cinematically as the user scrolls.
-    const scrollBoost = (scrollProgressRef?.current ?? 0) * (1.1 + index * 0.22);
+    // Add damped scroll-driven orbital progression so planets glide cleanly with scroll.
+    const rawScroll = THREE.MathUtils.clamp(scrollProgressRef?.current ?? 0, 0, 1);
+    const scrollDamp = motionPaused ? 1 : 1 - Math.exp(-clamped * 5.5);
+    smoothedScrollRef.current = THREE.MathUtils.lerp(
+      smoothedScrollRef.current,
+      rawScroll,
+      scrollDamp
+    );
+    const scrollBoost = smoothedScrollRef.current * (1.1 + index * 0.22);
     const angle = angleRef.current + scrollBoost;
 
     if (orbitGroupRef.current) {
@@ -245,7 +253,7 @@ export default function Planet({
       <group ref={orbitGroupRef}>
         <group rotation={[0, 0, planet.tilt]}>
           <mesh ref={meshRef} castShadow receiveShadow>
-            <sphereGeometry args={[planet.size, 44, 44]} />
+            <sphereGeometry args={[planet.size, 36, 36]} />
             <meshStandardMaterial
               map={map}
               bumpMap={bumpMap}

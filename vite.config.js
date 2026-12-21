@@ -9,7 +9,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three', '@react-three/fiber', '@react-three/drei', '@react-three/postprocessing', 'postprocessing'],
-          motion: ['framer-motion'],
+          motion: ['framer-motion', 'lenis'],
         },
       },
     },

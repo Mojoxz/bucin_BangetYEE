@@ -30,6 +30,18 @@ export default function LightboxModal({ memory, onClose, onNavigate }) {
       }
     };
     window.addEventListener('keydown', onKeyDown);
+
+    // Pre-warm adjacent WebP frames for instant keyboard/arrow stepping.
+    const prevMemory = MEMORIES[(memory.id - 2 + MEMORIES.length) % MEMORIES.length];
+    const nextMemory = MEMORIES[memory.id % MEMORIES.length];
+    [prevMemory, nextMemory].forEach((item) => {
+      if (item?.image) {
+        const img = new window.Image();
+        img.decoding = 'async';
+        img.src = item.image;
+      }
+    });
+
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [memory, onNavigate]);
 
@@ -73,6 +85,8 @@ export default function LightboxModal({ memory, onClose, onNavigate }) {
               alt={memory.alt}
               width={memory.width}
               height={memory.height}
+              decoding="async"
+              fetchPriority="high"
               className="max-h-[70dvh] w-auto max-w-full object-contain"
             />
           </div>

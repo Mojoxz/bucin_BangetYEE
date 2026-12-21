@@ -18,6 +18,7 @@ function buildHeartTargets(count) {
 
 export default function HeartConstellation({ isActive, motionPaused = false }) {
   const canvasRef = useRef(null);
+  const progressRef = useRef(0.08);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -46,24 +47,35 @@ export default function HeartConstellation({ isActive, motionPaused = false }) {
       warm: idx % 3 === 0,
     }));
 
+    const sizeRef = { width: 256, height: 224 };
+
     const sizeCanvas = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      const w = Math.max(1, rect.width);
+      const h = Math.max(1, rect.height);
+      sizeRef.width = w;
+      sizeRef.height = h;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     sizeCanvas();
-    window.addEventListener('resize', sizeCanvas);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sizeCanvas) : null;
+    resizeObserver?.observe(canvas);
+    window.addEventListener('resize', sizeCanvas, { passive: true });
 
     let frameId = 0;
-    let progress = motionPaused ? 1 : 0;
+    if (motionPaused) {
+      progressRef.current = 1;
+    }
 
     const render = (time) => {
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      frameId = 0;
+      const w = sizeRef.width;
+      const h = sizeRef.height;
       const cx = w / 2;
       const cy = h / 2;
       const scale = Math.min(w, h) * 0.4;
@@ -71,13 +83,13 @@ export default function HeartConstellation({ isActive, motionPaused = false }) {
       ctx.clearRect(0, 0, w, h);
 
       if (motionPaused) {
-        progress = 1;
+        progressRef.current = 1;
       } else {
         const goal = isActive ? 1 : 0.08;
-        progress += (goal - progress) * 0.025;
+        progressRef.current += (goal - progressRef.current) * 0.032;
       }
 
-      const ease = 1 - Math.pow(1 - progress, 3);
+      const ease = 1 - Math.pow(1 - progressRef.current, 3);
 
       // Subtle constellation hairlines appear once the stars align.
       if (ease > 0.35) {
@@ -117,20 +129,34 @@ export default function HeartConstellation({ isActive, motionPaused = false }) {
         ctx.fill();
       });
 
-      if (!motionPaused) {
+      const needsNextFrame =
+        !motionPaused &&
+        !document.hidden &&
+        (isActive || Math.abs(progressRef.current - 0.08) > 0.004);
+
+      if (needsNextFrame) {
         frameId = window.requestAnimationFrame(render);
       }
     };
 
-    if (motionPaused) {
+    const handleVisibility = () => {
+      if (!document.hidden && !motionPaused && isActive && !frameId) {
+        frameId = window.requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    if (motionPaused || (!isActive && Math.abs(progressRef.current - 0.08) <= 0.004)) {
       render(0);
     } else {
       frameId = window.requestAnimationFrame(render);
     }
 
     return () => {
-      window.cancelAnimationFrame(frameId);
+      if (frameId) window.cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
       window.removeEventListener('resize', sizeCanvas);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [isActive, motionPaused]);
 

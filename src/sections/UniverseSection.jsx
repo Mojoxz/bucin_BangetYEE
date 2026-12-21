@@ -11,8 +11,8 @@ export default function UniverseSection({ onSelectMemory, motionPaused = false }
   });
 
   const preludeOpacity = useTransform(scrollYProgress, [0.08, 0.35, 0.78, 0.96], [0, 1, 1, 0.25]);
-  const preludeY = useTransform(scrollYProgress, [0.08, 0.35], [36, 0]);
-  const preludeBlur = useTransform(scrollYProgress, [0.08, 0.3], ['blur(6px)', 'blur(0px)']);
+  const preludeY = useTransform(scrollYProgress, [0.08, 0.35], [32, 0]);
+  const preludeScale = useTransform(scrollYProgress, [0.08, 0.32], [0.97, 1]);
 
   return (
     <section
@@ -27,10 +27,10 @@ export default function UniverseSection({ onSelectMemory, motionPaused = false }
         <motion.div
           style={
             motionPaused
-              ? { opacity: 1, y: 0, filter: 'none' }
-              : { opacity: preludeOpacity, y: preludeY, filter: preludeBlur }
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: preludeOpacity, y: preludeY, scale: preludeScale }
           }
-          className="rounded-sm bg-[#170914]/84 px-6 py-10 sm:px-12 sm:py-14"
+          className="rounded-sm bg-[#170914]/84 px-6 py-10 transform-gpu sm:px-12 sm:py-14"
         >
           <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#F4A9C8]">
             {SITE_CONTENT.universe.preludeLabel}

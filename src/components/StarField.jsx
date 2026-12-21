@@ -106,7 +106,7 @@ export default function StarField({ count = 3200, motionPaused = false }) {
       uniforms: {
         uTime: { value: 0 },
         uPixelRatio: {
-          value: typeof window !== 'undefined' ? Math.min(window.devicePixelRatio, 2) : 1,
+          value: typeof window !== 'undefined' ? Math.min(window.devicePixelRatio, 1.5) : 1,
         },
       },
       transparent: true,

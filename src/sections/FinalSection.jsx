@@ -4,11 +4,15 @@ import { ArrowUp } from 'lucide-react';
 import { MEMORIES, SITE_CONTENT } from '../data/memories';
 import HeartConstellation from '../components/HeartConstellation';
 
-export default function FinalSection({ motionPaused = false }) {
+export default function FinalSection({ motionPaused = false, onScrollToTop }) {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { amount: 0.35, once: false });
 
   const scrollToTop = () => {
+    if (onScrollToTop) {
+      onScrollToTop();
+      return;
+    }
     window.scrollTo({
       top: 0,
       behavior: motionPaused ? 'auto' : 'smooth',

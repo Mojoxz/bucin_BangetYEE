@@ -47,7 +47,10 @@ function MosaicTile({ memory, slotClass, onSelect, motionPaused }) {
       >
         <div
           className="photo-elevation relative overflow-hidden rounded-sm border border-[#A36B88]/45 bg-[#240F1F]"
-          style={{ aspectRatio: `${memory.width} / ${memory.height}` }}
+          style={{
+            aspectRatio: `${memory.width} / ${memory.height}`,
+            contain: 'layout paint',
+          }}
         >
           {errored ? (
             <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#E6C9D8]">
@@ -55,12 +58,19 @@ function MosaicTile({ memory, slotClass, onSelect, motionPaused }) {
             </div>
           ) : (
             <img
-              src={memory.image}
+              src={memory.imageSm || memory.image}
+              srcSet={
+                memory.imageSm
+                  ? `${memory.imageSm} ${memory.smWidth}w, ${memory.image} ${memory.width}w`
+                  : undefined
+              }
+              sizes="(max-width: 640px) 92vw, (max-width: 768px) 46vw, 34vw"
               alt={memory.alt}
               width={memory.width}
               height={memory.height}
               loading="lazy"
               decoding="async"
+              fetchPriority="low"
               onError={() => setErrored(true)}
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] group-active:scale-[1.01]"
             />
